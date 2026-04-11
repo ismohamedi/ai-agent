@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  # ── FastAPI Agent ────────────────────────────────────────────
+  agent:
+    build: .
+    container_name: ai-agent
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./secrets:/app/secrets:ro
+    restart: unless-stopped
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+
+  # ── Redis (conversation memory cache) ───────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: ai-agent-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ── ngrok (expose localhost for webhooks) ───────────────────
+  # Remove this in production – use a real domain
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ai-agent-ngrok
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
+    command: http agent:8000
+    ports:
+      - "4040:4040"     # ngrok dashboard
+    depends_on:
+      - agent
+
+volumes:
+  pgdata:

@@ -1,0 +1,13 @@
+.env
+secrets/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+venv/
+.venv/
+dist/
+build/
+*.egg-info/
+alembic/versions/*.py

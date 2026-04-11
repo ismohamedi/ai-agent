@@ -1,0 +1,38 @@
+# Core
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# Database
+sqlalchemy==2.0.36
+asyncpg==0.30.0
+alembic==1.14.0
+
+# Redis
+redis==5.2.1
+
+# AI
+anthropic==0.40.0
+
+# HTTP client
+httpx==0.28.1
+
+# Scheduling (reminders)
+apscheduler==3.10.4
+
+# WhatsApp / Twilio
+twilio==9.4.0
+
+# Google APIs
+google-auth==2.37.0
+google-auth-oauthlib==1.2.1
+google-auth-httplib2==0.2.0
+google-api-python-client==2.154.0
+
+# Microsoft (Teams/Graph)
+msal==1.31.1
+
+# Utilities
+python-multipart==0.0.20
+python-dotenv==1.0.1

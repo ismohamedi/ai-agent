@@ -34,5 +34,5 @@ google-api-python-client==2.154.0
 msal==1.31.1
 
 # Utilities
-python-multipart==0.0.20
+python-multipart==0.0.22
 python-dotenv==1.0.1

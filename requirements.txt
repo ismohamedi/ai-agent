@@ -35,4 +35,4 @@ msal==1.31.1
 
 # Utilities
 python-multipart==0.0.20
-python-dotenv==1.0.1
+python-dotenv==1.2.2
